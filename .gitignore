@@ -1,0 +1,15 @@
+# secrets — never commit
+.env
+.env.local
+.env.*.local
+.env.production
+
+# node (for when Next.js is added)
+node_modules/
+.next/
+out/
+
+# local dev helper artifacts
+*.log
+.DS_Store
+Thumbs.db
