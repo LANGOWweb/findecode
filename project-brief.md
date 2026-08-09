@@ -1,4 +1,11 @@
-# Project Brief — Tài chính GenZ
+# Project Brief — Giải mã tài chính
+
+## Tiến độ hạ tầng (Node.js / Git / Next.js)
+- Node.js v24.19.0 + npm 11.17.0 đã cài trên máy (`C:\Program Files\nodejs`).
+- Đã `git init`, commit đầu tiên với danh tính tạm `HP <hp@example.com>` (local, chưa `--global` — đổi lại bằng `git config user.name/user.email` nếu muốn).
+- **Đã migrate xong sang Next.js 16 (App Router) + TypeScript + Tailwind v4 thật**, thay hoàn toàn bản HTML/CSS/JS tĩnh. `npm run build` chạy sạch, đã test trực quan (desktop + mobile) — khớp 100% thiết kế cũ. Cấu trúc: `app/` (layout, page, globals.css), `components/` (Header, Hero, PackageGroups, GroupDetail, WhyChoose, Timeline, Policy, FinalCta, Footer, AuthModal + AuthModalProvider dùng React context), `lib/groups.ts` (dữ liệu 4 nhóm × 6 bài).
+- Form đăng ký/đăng nhập hiện là **stub cục bộ** (chưa nối Supabase/API thật) — cần Phần B tiếp theo: Supabase project, API routes, SePay.
+- Chưa tạo GitHub repo, chưa kết nối Vercel, chưa tạo Supabase project cho riêng site này (đang hỏi bước tiếp theo).
 
 Tổng hợp câu trả lời phỏng vấn theo [CLAUDE.md](CLAUDE.md). Cập nhật liên tục trong quá trình phỏng vấn.
 
