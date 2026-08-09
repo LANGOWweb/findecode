@@ -5,7 +5,9 @@
 - Đã `git init`, commit đầu tiên với danh tính tạm `HP <hp@example.com>` (local, chưa `--global` — đổi lại bằng `git config user.name/user.email` nếu muốn).
 - **Đã migrate xong sang Next.js 16 (App Router) + TypeScript + Tailwind v4 thật**, thay hoàn toàn bản HTML/CSS/JS tĩnh. `npm run build` chạy sạch, đã test trực quan (desktop + mobile) — khớp 100% thiết kế cũ. Cấu trúc: `app/` (layout, page, globals.css), `components/` (Header, Hero, PackageGroups, GroupDetail, WhyChoose, Timeline, Policy, FinalCta, Footer, AuthModal + AuthModalProvider dùng React context), `lib/groups.ts` (dữ liệu 4 nhóm × 6 bài).
 - Form đăng ký/đăng nhập hiện là **stub cục bộ** (chưa nối Supabase/API thật) — cần Phần B tiếp theo: Supabase project, API routes, SePay.
-- **GitHub:** đã push lên `https://github.com/LANGOWweb/findecode` (nhánh `main`), 3 commit. Chưa kết nối Vercel, chưa tạo Supabase project cho riêng site này (bước tiếp theo).
+- **GitHub:** đã push lên `https://github.com/LANGOWweb/findecode` (nhánh `main`).
+- **Vercel:** đã kết nối repo, đã deploy thành công. **URL live: https://findecode.vercel.app/** — đã kiểm tra chạy đúng, không lỗi console, popup/style khớp local. Chưa cấu hình domain riêng (đang dùng domain tạm Vercel, đúng như đã chốt ở B.2.8).
+- **Supabase:** chưa tạo project riêng cho site này (bước tiếp theo, cần trước khi nối `/api/register`, `/api/login`).
 
 Tổng hợp câu trả lời phỏng vấn theo [CLAUDE.md](CLAUDE.md). Cập nhật liên tục trong quá trình phỏng vấn.
 
