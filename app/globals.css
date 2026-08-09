@@ -1,9 +1,11 @@
+@import "tailwindcss";
+
 :root{
   --night:#0A2472;--night2:#071A54;--paper:#F7F5EF;--surface:#FFFFFF;--ink:#10193A;--soft:#5B6472;
   --amber:#FFBA08;--amber-d:#C98A00;--amber-s:#FFF3D1;--amber-ink:#0A2472;--mint:#2EC4B6;--mint-s:#E7ECFA;
   --navy-d:#1E3A8A;
   --line:#E4DED0;--line-d:#16296B;
-  --sans:'Be Vietnam Pro',-apple-system,'Segoe UI',Roboto,sans-serif;--mono:ui-monospace,'Space Mono',Consolas,monospace;
+  --sans:var(--font-be-vietnam-pro),-apple-system,'Segoe UI',Roboto,sans-serif;--mono:ui-monospace,'Space Mono',Consolas,monospace;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -25,7 +27,7 @@ section{padding:56px 0}
 .nav{position:sticky;top:0;z-index:50;background:rgba(10,36,114,.97);backdrop-filter:blur(6px);border-bottom:1px solid var(--line-d)}
 .nav-in{max-width:1080px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:76px}
 .brand{display:flex;align-items:center;gap:12px;color:#fff}
-.brand img{width:46px;height:46px;border-radius:13px;object-fit:cover;border:1px solid rgba(255,255,255,.15)}
+.logo-badge{display:block;flex-shrink:0}
 .brand .name{font-weight:800;font-size:19px;line-height:1.1}
 .brand .tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:#A9B8E0;margin-top:2px}
 .navlinks{display:flex;gap:26px;font-size:13.5px;color:#C9D6F5}
@@ -114,7 +116,6 @@ h1 em{font-style:normal;color:var(--amber)}
 footer{background:var(--night2);color:#A9B8E0;padding:36px 0 24px;border-top:1px solid var(--line-d)}
 .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
 .foot-brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:15px;margin-bottom:10px}
-.foot-brand img{width:32px;height:32px;border-radius:9px;object-fit:cover}
 footer p.desc{font-size:13px;color:#9AA8D4;max-width:34ch}
 footer h4{font-size:12px;letter-spacing:.06em;color:#E4E9FB;margin-bottom:12px;font-family:var(--mono)}
 footer ul{list-style:none;display:flex;flex-direction:column;gap:9px;font-size:13.5px}
@@ -144,7 +145,4 @@ footer ul{list-style:none;display:flex;flex-direction:column;gap:9px;font-size:1
 .msubmit{background:var(--amber);color:var(--amber-ink);font-weight:700;font-size:14.5px;border:none;border-radius:11px;padding:13px;cursor:pointer}
 .switchline{font-size:12.5px;color:var(--soft);text-align:center;margin-top:14px}
 .switchline a{color:var(--amber-d);font-weight:700;cursor:pointer}
-.view{display:none}
-.view.active{display:block}
-.donebox{display:none;text-align:center;padding:20px 0}
-.donebox.show{display:block}
+.donebox{text-align:center;padding:20px 0}

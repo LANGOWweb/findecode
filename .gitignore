@@ -4,12 +4,21 @@
 .env.*.local
 .env.production
 
-# node (for when Next.js is added)
-node_modules/
-.next/
-out/
+# node / next.js
+/node_modules
+/.next/
+/out/
+/build
+/coverage
+*.tsbuildinfo
+next-env.d.ts
+
+# vercel
+.vercel
 
 # local dev helper artifacts
 *.log
+npm-debug.log*
 .DS_Store
 Thumbs.db
+*.pem

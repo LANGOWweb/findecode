@@ -27,7 +27,7 @@ Tổng hợp câu trả lời phỏng vấn theo [CLAUDE.md](CLAUDE.md). Cập n
 | # | Câu hỏi | Trả lời |
 |---|---|---|
 | A.3.1 | Tên thương hiệu | **Giải mã tài chính** *(đổi từ "Tài chính GenZ")* — đã cập nhật toàn bộ trong `index.html`: title, logo alt, header, hero, footer, copyright. Tagline mono dưới logo vẫn giữ "HIỂU TIỀN · HIỂU VĨ MÔ". |
-| A.3.2 | Logo | Đã có — icon "đồng xu $ nảy mầm" mạ vàng, lưu tại `public/assets/logo/logo-icon.jpg`. Bố cục: **icon bên trái + chữ "Tài chính GenZ" bên phải** (lockup ngang cho header/navbar). |
+| A.3.2 | Logo | **Đã đổi (bản chốt mới nhất)** — bỏ ảnh JPG raster cũ, thay bằng **SVG inline** vẽ lại icon đồng xu $ + hoa/lá theo mẫu phẳng (flat, đơn sắc) HV gửi. Huy hiệu bo góc nền **Golden Amber `#FFBA08`**, icon silhouette **Deep Navy `#0A2472`**, dấu $ cắt trổ hiện màu amber — đồng bộ tuyệt đối với theme màu site. Áp dụng ở cả header và footer (`.logo-badge` class, 46px header / 32px footer). Ảnh JPG gốc vẫn còn trong `public/assets/logo/` nhưng không còn được tham chiếu trong `index.html`. |
 | A.3.3 | Màu sắc chủ đạo | **Đã đổi theme (bản chốt mới nhất)** — thay hẳn xanh rêu + cam từ tông "Amber Night": nền tối **Deep Navy `#0A2472`** (nav/hero/footer/policy, navy đậm hơn `#071A54` cho topbar/footer), **Golden Amber `#FFBA08`** làm màu chính chủ đạo (CTA, badge, giá, số liệu nổi bật) — chữ trên nền amber dùng chính Deep Navy `#0A2472` để tương phản, gắn kết 2 màu. Subcolor bổ sung: xanh dương nhạt `#C9D6F5`/`#E4E9FB` (chữ phụ trên nền tối), xanh navy nhạt `#E7ECFA` + `#1E3A8A` (tag "Miễn phí"), vàng nhạt `#FFF3D1` + `#C98A00` (tag giá/badge phụ). Đã sửa cả các màu hardcode (không dùng biến CSS) từng bị bỏ sót ở nav, shadow, overlay. |
 
 ### Trang chủ — Header & Hero (đã chốt qua mockup)
