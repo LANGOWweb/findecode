@@ -7,7 +7,9 @@
 - Form đăng ký/đăng nhập hiện là **stub cục bộ** (chưa nối Supabase/API thật) — cần Phần B tiếp theo: Supabase project, API routes, SePay.
 - **GitHub:** đã push lên `https://github.com/LANGOWweb/findecode` (nhánh `main`).
 - **Vercel:** đã kết nối repo, đã deploy thành công. **URL live: https://findecode.vercel.app/** — đã kiểm tra chạy đúng, không lỗi console, popup/style khớp local. Chưa cấu hình domain riêng (đang dùng domain tạm Vercel, đúng như đã chốt ở B.2.8).
-- **Supabase:** chưa tạo project riêng cho site này (bước tiếp theo, cần trước khi nối `/api/register`, `/api/login`).
+- **Supabase:** project đã tạo, schema đã chạy (`supabase/migrations/0001_init.sql`) — 5 bảng, RLS bật, seed sẵn 4 nhóm/24 bài đúng giá.
+- **Backend auth thật:** `/api/register` + `/api/login` đã viết và test end-to-end thành công với DB thật (đăng ký tạo row, trùng SĐT→409, sai mật khẩu→401, đúng mật khẩu mặc định 123456789→200, rate limit chặn sau 5 lần/5 phút). Session dùng JWT trong cookie httpOnly.
+- **Còn thiếu để hoàn thiện:** biến môi trường chưa khai báo trên Vercel (đã gửi HV danh sách 4 biến cần thêm) · gửi mật khẩu mặc định qua Brevo (chưa có API key) · trang/luồng bắt buộc đổi mật khẩu lần đầu (must_change_password chưa được enforce ở frontend) · rate limit đang dùng in-memory tạm, cần Upstash Redis mới an toàn trên Vercel serverless · SePay thanh toán.
 
 Tổng hợp câu trả lời phỏng vấn theo [CLAUDE.md](CLAUDE.md). Cập nhật liên tục trong quá trình phỏng vấn.
 
