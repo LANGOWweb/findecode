@@ -5,6 +5,7 @@ import { z } from "zod";
 import { revalidatePath } from "next/cache";
 import { getSession, clearSessionCookie } from "@/lib/session";
 import { supabaseAdmin } from "@/lib/supabase/server";
+import { sendWelcomePasswordEmail } from "@/lib/email";
 
 const emailSchema = z.string().trim().toLowerCase().email();
 const DEFAULT_PASSWORD = "123456789";
@@ -46,6 +47,10 @@ export async function addMemberByEmail(formData: FormData) {
     console.error("[admin addMemberByEmail]", error);
     return { error: "Đã xảy ra lỗi, vui lòng thử lại." };
   }
+
+  await sendWelcomePasswordEmail({ email, name: "bạn" }, DEFAULT_PASSWORD).catch((e) =>
+    console.error("[admin addMemberByEmail] email failed", e)
+  );
 
   revalidatePath("/admin");
   return { ok: true };

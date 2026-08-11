@@ -4,6 +4,7 @@ import { registerSchema } from "@/lib/validation";
 import { supabaseAdmin } from "@/lib/supabase/server";
 import { setSessionCookie } from "@/lib/session";
 import { tooMany } from "@/lib/rate-limit";
+import { sendWelcomePasswordEmail, sendAdminNewRegistrationEmail } from "@/lib/email";
 
 const DEFAULT_PASSWORD = "123456789"; // bao-mat-CHUAN-OWASP.md RULE-14: hashed below, never stored/shown in plain text.
 
@@ -49,9 +50,15 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Đã xảy ra lỗi, vui lòng thử lại." }, { status: 500 });
   }
 
-  // TODO: send the default password to `email` via Brevo instead of any client-visible value
-  // (B.2.3 decision — do not expose it in the response once email sending is wired up).
-  // TODO: notify admin of the new registration via Brevo (B.2.2 decision).
+  // Best-effort: don't fail registration if Brevo has a hiccup — log and move on.
+  await Promise.allSettled([
+    sendWelcomePasswordEmail({ email, name }, DEFAULT_PASSWORD),
+    sendAdminNewRegistrationEmail({ name, phone, email }),
+  ]).then((results) => {
+    results.forEach((r) => {
+      if (r.status === "rejected") console.error("[register] email send failed", r.reason);
+    });
+  });
 
   await setSessionCookie({ sub: member.id, isAdmin: member.is_admin });
 
