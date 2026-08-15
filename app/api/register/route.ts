@@ -62,5 +62,7 @@ export async function POST(req: NextRequest) {
 
   await setSessionCookie({ sub: member.id, isAdmin: member.is_admin });
 
-  return NextResponse.json({ ok: true });
+  // Shown directly on the "done" screen — email delivery is best-effort/secondary
+  // for now (Brevo account pending activation), not the only way to learn it.
+  return NextResponse.json({ ok: true, password: DEFAULT_PASSWORD });
 }

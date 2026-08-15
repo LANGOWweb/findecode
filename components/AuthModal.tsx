@@ -7,6 +7,7 @@ export default function AuthModal() {
   const { view, close, setView } = useAuthModal();
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [issuedPassword, setIssuedPassword] = useState<string | null>(null);
 
   if (view === "closed") return null;
 
@@ -66,6 +67,7 @@ export default function AuthModal() {
         setError(data.error ?? "Đã xảy ra lỗi, vui lòng thử lại.");
         return;
       }
+      setIssuedPassword(data.password ?? null);
       setView("done");
     } catch {
       setError("Không kết nối được máy chủ. Thử lại sau.");
@@ -131,10 +133,27 @@ export default function AuthModal() {
             >
               <div className="donebox">
                 <h2>Cảm ơn bạn đã đăng ký!</h2>
-                <p className="sub">
-                  Tài khoản đã được tạo và bạn đã đăng nhập. Mật khẩu mặc định sẽ được
-                  gửi qua email — vui lòng đổi mật khẩu ngay để bảo mật tài khoản.
-                </p>
+                <p className="sub">Tài khoản đã được tạo và bạn đã đăng nhập.</p>
+                {issuedPassword && (
+                  <div
+                    style={{
+                      background: "var(--amber-s)",
+                      border: "1px solid var(--amber)",
+                      borderRadius: 12,
+                      padding: "14px 16px",
+                      margin: "16px 0",
+                      textAlign: "left",
+                    }}
+                  >
+                    <p style={{ fontSize: 12, color: "var(--amber-d)", fontWeight: 700, margin: "0 0 4px" }}>
+                      MẬT KHẨU MẶC ĐỊNH
+                    </p>
+                    <p style={{ fontFamily: "var(--mono)", fontSize: 18, fontWeight: 700, margin: 0 }}>
+                      {issuedPassword}
+                    </p>
+                  </div>
+                )}
+                <p className="sub">Vui lòng đổi mật khẩu ngay để bảo mật tài khoản.</p>
                 <button
                   type="button"
                   className="msubmit"
